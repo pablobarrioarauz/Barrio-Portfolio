@@ -279,12 +279,16 @@ const menu = [
     width: auto;
   }
 
-  /* En la portada, negra del todo sobre la foto (sin fusión): con el cielo
-     gris medio de la foto, la fusión la dejaba gris y se leía mal. El texto
-     de las cajitas ya es negro, como en el resto de páginas. */
+  /* En la portada, sin fusión y en blanco, como el texto de las cajitas
+     (las letras del menú, el idioma y las rayas del botón del móvil): prueba
+     pedida por Guzmán, 09-12-2026. Antes, firma y letras en negro. */
   .portada .marca {
-    color: var(--texto);
+    color: #fff;
     mix-blend-mode: normal;
+  }
+
+  .portada .caja {
+    color: #fff;
   }
 
   /* ---------- Cajitas de cristal ---------- */
