@@ -89,9 +89,12 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   **¿Colaboramos?** (antes "Colabora conmigo" y "¿Proyectamos?"; 24-11-2026, /colabora/ y /en/work-with-me/) es una
   réplica de Encargos para negocios y espacios abiertos al público, con el
   texto que mandó Pablo; las dos páginas salen de `src/vistas/Encargos.astro`.
-  **Encargos se maqueta como el bloque de Núñez** (09-12-2026): título
-  arriba y, debajo, su foto 4:3 a la izquierda (mismo sitio y tamaño que
-  la de Núñez) y el texto a la derecha, mitad y mitad.
+  **Cabecera de Encargos** (09-12-2026): título y texto a la izquierda y
+  la foto 4:3 a la derecha, en la misma rejilla que las tarjetas de "Cómo
+  funciona": la foto empieza justo donde empieza la tarjeta 03 (con 2
+  tarjetas por fila, en tableta, donde empieza la segunda). Se probó unas
+  horas la foto a la izquierda como el bloque de Núñez y Guzmán prefirió
+  esta.
   **Orden de ¿Colaboramos?** (09-12-2026, pedido de Guzmán): título,
   **Colaboraciones** lo primero (sin el título "Colaboraciones", que se
   quitó: se entiende solo), después la introducción y el botón, y
