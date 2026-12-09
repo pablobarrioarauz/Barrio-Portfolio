@@ -510,8 +510,14 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
      y quedaba hueco a la derecha). Las columnas son las mismas que las de
      los bloques de Colaboraciones, para que la foto acabe justo donde acaba
      el primer párrafo. Por debajo de 700 px, uno debajo de otro. */
+  /* Las mismas mitades que la cabecera de Encargos (dos columnas con el
+     hueco de las tarjetas, var(--hueco)): así la foto de Núñez mide lo
+     mismo que la de Encargos y acaba en el centro de la página (pedido de
+     Guzmán, 09-12-2026). El primer párrafo acaba donde la foto; el
+     segundo y el texto del bloque empiezan algo más adentro, para no ir
+     pegados. */
   .intro-colabora {
-    --columnas-hueco: clamp(2rem, 5vw, 5rem);
+    --columnas-hueco: var(--hueco);
   }
 
   .intro-colabora .texto-largo {
@@ -527,6 +533,10 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
 
     .intro-colabora .texto-largo p {
       margin-bottom: 0;
+    }
+
+    .intro-colabora .texto-largo p + p {
+      padding-left: clamp(1rem, 3vw, 3.5rem);
     }
   }
 
@@ -586,7 +596,10 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     .colaboracion {
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      column-gap: clamp(2rem, 5vw, 5rem);
+      column-gap: var(--hueco);
+    }
+    .colaboracion .sobre {
+      padding-left: clamp(1rem, 3vw, 3.5rem);
     }
   }
 </style>

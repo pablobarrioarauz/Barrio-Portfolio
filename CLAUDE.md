@@ -117,8 +117,11 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   y ordena desde el panel (colección `colaboraciones`,
   `src/content/colaboraciones/`). Cada una es un bloque como la cabecera de
   Encargos pero al revés (desde el 25-11-2026, foto grande apaisada 4:3 a
-  la izquierda y texto a la derecha, mitad y mitad con el mismo hueco que
-  los párrafos de arriba: la foto acaba justo donde acaba el primero; en el móvil, la foto arriba: el
+  la izquierda y texto a la derecha, en las mismas mitades que la
+  cabecera de Encargos (hueco de las tarjetas, `var(--hueco)`; 09-12-2026):
+  la foto mide lo mismo que la de Encargos y acaba en el centro de la
+  página, igual que el primer párrafo; el texto del bloque y el segundo
+  párrafo empiezan un poco más adentro; en el móvil, la foto arriba: el
   campo "Foto grande", o la primera foto si falta; "Ver el proyecto" con la
   raya de 0,5 px); su página, como la de una obra (carrusel, en
   `/colabora/<nombre>/`), con colaborador (y su web o @Instagram), lugar,
