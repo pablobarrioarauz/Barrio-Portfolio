@@ -90,8 +90,9 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   réplica de Encargos para negocios y espacios abiertos al público, con el
   texto que mandó Pablo; las dos páginas salen de `src/vistas/Encargos.astro`.
   **Orden de ¿Colaboramos?** (25-11-2026, pedido de Guzmán): título e
-  introducción (publicada a todo el ancho, sin la columna de 38rem;
-  Encargos la mantiene porque lleva foto al lado), el botón **"Hablemos de
+  introducción (en ordenador, sus dos párrafos en dos columnas que llenan
+  la página a medias, 09-12-2026; Encargos mantiene la columna de 38rem
+  porque lleva foto al lado), el botón **"Hablemos de
   tu proyecto"** / "Let's talk about your project" (abre WhatsApp; se
   probó "Hablemos" a secas y Guzmán prefirió el largo), después
   **Colaboraciones** y lo último las **tres modalidades de colaboración**
@@ -103,7 +104,8 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   y ordena desde el panel (colección `colaboraciones`,
   `src/content/colaboraciones/`). Cada una es un bloque como la cabecera de
   Encargos pero al revés (desde el 25-11-2026, foto grande apaisada 4:3 a
-  la izquierda y texto a la derecha; en el móvil, la foto arriba: el
+  la izquierda y texto a la derecha, mitad y mitad con el mismo hueco que
+  los párrafos de arriba: la foto acaba justo donde acaba el primero; en el móvil, la foto arriba: el
   campo "Foto grande", o la primera foto si falta; "Ver el proyecto" con la
   raya de 0,5 px); su página, como la de una obra (carrusel, en
   `/colabora/<nombre>/`), con colaborador (y su web o @Instagram), lugar,
