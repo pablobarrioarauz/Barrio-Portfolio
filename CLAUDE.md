@@ -95,6 +95,10 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   tarjetas por fila, en tableta, donde empieza la segunda). Se probó unas
   horas la foto a la izquierda como el bloque de Núñez y Guzmán prefirió
   esta.
+  Huecos de ¿Colaboramos? (09-12-2026), en `src/vistas/Encargos.astro`:
+  título → foto de Núñez en `.titulo-colabora` (margin-bottom 1.5rem) y
+  bloque de Núñez → párrafos en `.intro-colabora` (margin-top 2.5rem).
+  Guzmán los ajusta a veces él mismo.
   **Orden de ¿Colaboramos?** (09-12-2026, pedido de Guzmán): título,
   **Colaboraciones** lo primero (sin el título "Colaboraciones", que se
   quitó: se entiende solo), después la introducción y el botón, y
