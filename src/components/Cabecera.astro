@@ -287,8 +287,17 @@ const menu = [
     mix-blend-mode: normal;
   }
 
+  /* Y las cajitas, algo más oscuras que en el resto de páginas, para que
+     el blanco se lea mejor sobre la foto (pedido de Guzmán, 09-12-2026;
+     antes 237 y 216 de gris, como en las demás). */
   .portada .caja {
     color: #fff;
+    background: rgb(190 190 190 / 0.5);
+  }
+
+  .portada .caja:hover,
+  .portada .caja:focus-visible {
+    background: rgb(165 165 165 / 0.5);
   }
 
   /* ---------- Cajitas de cristal ---------- */
