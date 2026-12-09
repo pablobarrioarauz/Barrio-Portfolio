@@ -47,21 +47,17 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
         <Image src={fotoEncargosAncha} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" />
       </figure>
     )}
-    <div class="texto-largo">
-      {p.intro.map((parrafo) => <p class="anima-parrafo">{parrafo}</p>)}
-    </div>
+    {pagina === 'encargos' && (
+      <div class="texto-largo">
+        {p.intro.map((parrafo) => <p class="anima-parrafo">{parrafo}</p>)}
+      </div>
+    )}
   </div>
 
-  {/* En ¿Colaboramos?, el botón va justo después de la introducción, antes
-      de las modalidades (pedido de Guzmán, 25-11-2026). En Encargos, al
-      final, como siempre. */}
-  {pagina === 'colabora' && (
-    <p class="llamada llamada-arriba anima-bloque"><a class="boton" href={urlWhatsApp(p.mensaje)}>{t.colaboraBoton}</a></p>
-  )}
-
-  {/* Las colaboraciones, entre el botón y las modalidades (pedido de
-      Guzmán, 25-11-2026; antes iban al final): tras la introducción, el
-      trabajo ya hecho; lo último, las modalidades. */}
+  {/* ¿Colaboramos?, de arriba abajo (pedido de Guzmán, 09-12-2026): el
+      título, lo primero las colaboraciones (el trabajo ya hecho), después
+      los dos párrafos de Pablo con el botón y lo último las modalidades.
+      Antes la introducción iba antes de las colaboraciones. */}
   {colaboraciones.length > 0 && (
     <section class="colaboraciones">
       <h2 class="anima" data-ritmo="30">{t.colaboraciones}</h2>
@@ -83,6 +79,15 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
         ))}
       </ul>
     </section>
+  )}
+
+  {pagina === 'colabora' && (
+    <div class="intro-colabora">
+      <div class="texto-largo">
+        {p.intro.map((parrafo) => <p class="anima-parrafo">{parrafo}</p>)}
+      </div>
+      <p class="llamada llamada-arriba anima-bloque"><a class="boton" href={urlWhatsApp(p.mensaje)}>{t.colaboraBoton}</a></p>
+    </div>
   )}
 
   {/* Encargos: los pasos del proceso. ¿Colaboramos?: las modalidades de
@@ -463,7 +468,12 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     margin: 2rem 0 0;
   }
 
+  /* Justo bajo el título de la página. */
   .colaboraciones {
+    margin-top: 2.5rem;
+  }
+
+  .intro-colabora {
     margin-top: 4rem;
   }
 
@@ -474,22 +484,22 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
      y quedaba hueco a la derecha). Las columnas son las mismas que las de
      los bloques de Colaboraciones, para que la foto acabe justo donde acaba
      el primer párrafo. Por debajo de 700 px, uno debajo de otro. */
-  .cabeza:not(.con-foto) {
+  .intro-colabora {
     --columnas-hueco: clamp(2rem, 5vw, 5rem);
   }
 
-  .cabeza:not(.con-foto) .texto-largo {
+  .intro-colabora .texto-largo {
     max-width: none;
   }
 
   @media (min-width: 700px) {
-    .cabeza:not(.con-foto) .texto-largo {
+    .intro-colabora .texto-largo {
       display: grid;
       grid-template-columns: 1fr 1fr;
       column-gap: var(--columnas-hueco);
     }
 
-    .cabeza:not(.con-foto) .texto-largo p {
+    .intro-colabora .texto-largo p {
       margin-bottom: 0;
     }
   }
