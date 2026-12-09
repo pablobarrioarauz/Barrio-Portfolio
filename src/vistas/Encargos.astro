@@ -37,30 +37,32 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
 ---
 
 <Base idioma={idioma} alternativas={ambas(p.url)} titulo={p.nombre} descripcion={p.intro[0]} activa={pagina}>
-  {/* Encargos lleva una foto apaisada 4:3 (pedido de Guzmán, 21-10-2026):
-      en el móvil entre el título y el texto; en ordenador, a la derecha de
-      los dos. Colabora conmigo, sin foto. */}
-  <div class:list={['cabeza', { 'con-foto': pagina === 'encargos' }]}>
-    <h1 class="anima" data-ritmo="45">{p.nombre}</h1>
-    {pagina === 'encargos' && (
+  <h1 class="anima" data-ritmo="45">{p.nombre}</h1>
+
+  {/* Encargos, como el bloque de Núñez de Balboa en ¿Colaboramos? (pedido
+      de Guzmán, 09-12-2026): bajo el título, la foto apaisada 4:3 a la
+      izquierda y el texto a la derecha, mitad y mitad con el mismo hueco;
+      en el móvil, la foto arriba. Antes, título y texto a la izquierda y la
+      foto, algo más grande, a la derecha. */}
+  {pagina === 'encargos' && (
+    <div class="bloque-encargos">
       <figure class="foto anima-bloque">
         <Image src={fotoEncargosAncha} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" />
       </figure>
-    )}
-    {pagina === 'encargos' && (
       <div class="texto-largo">
         {p.intro.map((parrafo) => <p class="anima-parrafo">{parrafo}</p>)}
       </div>
-    )}
-  </div>
+    </div>
+  )}
 
   {/* ¿Colaboramos?, de arriba abajo (pedido de Guzmán, 09-12-2026): el
       título, lo primero las colaboraciones (el trabajo ya hecho), después
       los dos párrafos de Pablo con el botón y lo último las modalidades.
       Antes la introducción iba antes de las colaboraciones. */}
   {colaboraciones.length > 0 && (
-    <section class="colaboraciones">
-      <h2 class="anima" data-ritmo="30">{t.colaboraciones}</h2>
+    <section class="colaboraciones" aria-label={t.colaboraciones}>
+      {/* Sin el título "Colaboraciones" (pedido de Guzmán, 09-12-2026: se
+          entiende solo); los lectores de pantalla lo siguen oyendo. */}
       <ul class="lista-colaboraciones">
         {colaboraciones.map((c) => (
           <li class="anima-bloque">
@@ -294,38 +296,27 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     object-fit: cover;
   }
 
-  /* En ordenador, la foto (4:3, el formato de la web girado) a la
-     derecha, y el título y el texto centrados en vertical frente a ella,
-     para que los dos bloques pesen lo mismo. */
+  /* Las mismas medidas que .colaboracion (más abajo). */
+  .bloque-encargos {
+    margin-top: 2.5rem;
+  }
+
+  .bloque-encargos .texto-largo {
+    max-width: none;
+  }
+
   @media (min-width: 900px) {
-    .foto {
+    .bloque-encargos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+    .bloque-encargos .foto {
       margin: 0;
     }
-    .cabeza.con-foto {
-      display: grid;
-      grid-template-columns: 5fr 6fr;
-      grid-template-rows: auto auto;
-      align-content: center;
-      column-gap: clamp(2rem, 5vw, 5rem);
-      margin-top: 0.5rem;
-    }
-    .con-foto h1,
-    .con-foto .texto-largo {
-      grid-column: 1;
-    }
-    .con-foto h1 {
-      align-self: end;
-      margin-top: 0;
-    }
-    .con-foto .texto-largo {
-      align-self: start;
-    }
-    .con-foto .texto-largo p:last-child {
+    .bloque-encargos .texto-largo p:last-child {
       margin-bottom: 0;
-    }
-    .con-foto .foto {
-      grid-column: 2;
-      grid-row: 1 / 3;
     }
   }
 
@@ -502,10 +493,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     .intro-colabora .texto-largo p {
       margin-bottom: 0;
     }
-  }
-
-  .colaboraciones h2 {
-    margin-top: 0;
   }
 
   .lista-colaboraciones {
