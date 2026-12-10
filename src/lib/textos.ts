@@ -62,7 +62,6 @@ export const textos = {
     ],
     colaboraIntro: [
       'El arte tiene el poder de transformar un espacio y cambiar por completo la forma en que se percibe. Más allá de adquirir una pieza suelta, te propongo un servicio de arte por encargo para vestir y revalorizar tus espacios de cara al público.',
-      'Creo cuadros y esculturas a medida que aportan una identidad única a cada proyecto. Si buscas un enfoque profesional y quieres elevar el valor de lo que haces, cuéntame tu idea o ponme a prueba con el reto que tienes en mente y lo ponemos en marcha.',
     ],
     // Las modalidades, con el texto que mandó Pablo (24-11-2026), tal cual.
     // Sustituyen a los cuatro pasos provisionales.
@@ -143,7 +142,6 @@ export const textos = {
     ],
     colaboraIntro: [
       'Art has the power to transform a space and completely change the way it is perceived. Beyond buying a single piece, I offer a commissioned art service to dress and add value to the spaces you open to the public.',
-      "I create bespoke paintings and sculptures that give each project a unique identity. If you're after a professional approach and want to raise the value of what you do, tell me your idea or put me to the test with the challenge you have in mind, and we'll get it started.",
     ],
     colaboraComo: 'Ways to collaborate',
     colaboraPasos: [

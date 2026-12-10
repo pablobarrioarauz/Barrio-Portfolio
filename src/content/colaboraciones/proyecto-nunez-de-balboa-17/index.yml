@@ -3,9 +3,7 @@ colaborador: "Inmobiliaria MH Global"
 lugar: "Madrid"
 anio: 2026
 texto: "Intervención artística compuesta por diez obras en formato cuadro y dos piezas escultóricas creadas específicamente para este espacio."
-portada: proyecto-nunez-de-balboa-17-portada.jpg
 fotos:
-  - proyecto-nunez-de-balboa-17-4.jpg
   - proyecto-nunez-de-balboa-17-1.jpg
   - proyecto-nunez-de-balboa-17-2.jpg
   - proyecto-nunez-de-balboa-17-3.jpg
@@ -13,6 +11,7 @@ fotos:
   - proyecto-nunez-de-balboa-17-6.jpg
   - proyecto-nunez-de-balboa-17-7.jpg
   - proyecto-nunez-de-balboa-17-8.jpg
+  - proyecto-nunez-de-balboa-17-4.jpg
 order: 1
 en:
   texto: "An artistic intervention made up of ten paintings and two sculptural pieces created specifically for this space."

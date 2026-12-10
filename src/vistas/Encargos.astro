@@ -8,6 +8,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import fotoEncargosAncha from '../assets/encargos/horizontal.jpg';
+import { marco34 } from '../lib/fotos';
 import { ambas, urlColabora, urlEncargos, urlObra, type Idioma } from '../lib/rutas';
 import { ficha, obrasDe } from '../lib/obras';
 import { urlWhatsApp } from '../lib/sitio';
@@ -32,7 +33,7 @@ const p =
 // quién, dónde y cuándo, y el texto. Todo el bloque lleva a su página.
 const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') : []).map((c) => {
   const f = ficha(c, idioma);
-  return { url: urlObra('colaboraciones', c.id, idioma), ...f, portada: 'portada' in f ? f.portada : f.fotos[0] };
+  return { url: urlObra('colaboraciones', c.id, idioma), ...f };
 });
 ---
 
@@ -54,7 +55,14 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       </div>
     </div>
   ) : (
-    <h1 class="anima titulo-colabora" data-ritmo="45">{p.nombre}</h1>
+    <>
+      <h1 class="anima titulo-colabora" data-ritmo="45">{p.nombre}</h1>
+      {/* Bajo el título, el párrafo de Pablo (el segundo, "Creo cuadros y
+          esculturas a medida…", se quitó; pedido de Pablo, 10-12-2026). */}
+      <div class="texto-largo intro-arriba">
+        {p.intro.map((parrafo) => <p class="anima-parrafo">{parrafo}</p>)}
+      </div>
+    </>
   )}
 
   {/* ¿Colaboramos?, de arriba abajo (pedido de Guzmán, 09-12-2026): el
@@ -68,17 +76,36 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       <ul class="lista-colaboraciones">
         {colaboraciones.map((c) => (
           <li class="anima-bloque">
-            <a class="colaboracion" href={c.url}>
-              <figure class="foto">
-                <Image src={c.portada} alt={c.titulo} widths={[600, 900, 1200, 1600]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" />
-              </figure>
+            <div class="colaboracion">
+              {/* En vez de una foto horizontal, un carrusel con las fotos
+                  verticales del proyecto, en el mismo hueco 4:3 (pedido de
+                  Guzmán, 10-12-2026): se ve una entera y, a los lados, un
+                  trozo de la anterior y de la siguiente, difuminado, para
+                  que se note que hay más. Se pasa con el dedo, arrastrando
+                  con el ratón o pulsando en una mitad. */}
+              <div class="carrusel-colab">
+                <ul class="pista-colab" tabindex="0" aria-label={`${c.titulo}: ${t.fotos}`}>
+                  {c.fotos.map((foto, i) => (
+                    <li>
+                      <Image
+                        src={foto}
+                        alt={i === 0 ? c.titulo : ''}
+                        {...marco34(foto, [300, 450, 600, 900])}
+                        sizes="(min-width: 900px) 24vw, 56vw"
+                        loading={i < 3 ? 'eager' : 'lazy'}
+                        draggable="false"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div class="sobre">
-                <h3>{c.titulo}</h3>
+                <h3><a href={c.url}>{c.titulo}</a></h3>
                 <p class="datos">{c.datos.map((d) => d.texto).join(' · ')}</p>
                 {c.texto && <p class="texto">{c.texto}</p>}
-                <span class="ver">{t.verProyecto} →</span>
+                <a class="ver" href={c.url}>{t.verProyecto} →</a>
               </div>
-            </a>
+            </div>
           </li>
         ))}
       </ul>
@@ -87,9 +114,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
 
   {pagina === 'colabora' && (
     <div class="intro-colabora">
-      <div class="texto-largo">
-        {p.intro.map((parrafo) => <p class="anima-parrafo">{parrafo}</p>)}
-      </div>
       <p class="llamada llamada-arriba anima-bloque"><a class="boton" href={urlWhatsApp(p.mensaje)}>{t.colaboraBoton}</a></p>
     </div>
   )}
@@ -132,6 +156,83 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
 </script>
 
 <script>
+  // Carrusel de cada colaboración (ver arriba). La primera foto encaja a la
+  // izquierda, la última a la derecha y las del medio centradas; el lado
+  // que tiene más fotos se difumina.
+  for (const pista of document.querySelectorAll<HTMLElement>('.pista-colab')) {
+    const fotos = [...pista.children] as HTMLElement[];
+    const n = fotos.length;
+    const maximo = () => pista.scrollWidth - pista.clientWidth;
+    const puesto = (i: number) =>
+      i <= 0 ? 0 : i >= n - 1 ? maximo() : fotos[i].offsetLeft - (pista.clientWidth - fotos[i].offsetWidth) / 2;
+    const actual = () => {
+      let mejor = 0;
+      fotos.forEach((_, i) => {
+        if (Math.abs(puesto(i) - pista.scrollLeft) < Math.abs(puesto(mejor) - pista.scrollLeft)) mejor = i;
+      });
+      return mejor;
+    };
+    const ir = (i: number) => pista.scrollTo({ left: puesto(Math.max(0, Math.min(n - 1, i))), behavior: 'smooth' });
+    const difuminar = () => {
+      pista.classList.toggle('hay-antes', pista.scrollLeft > 2);
+      pista.classList.toggle('hay-despues', pista.scrollLeft < maximo() - 2);
+    };
+    pista.addEventListener('scroll', difuminar, { passive: true });
+    addEventListener('resize', difuminar);
+    difuminar();
+    pista.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') (e.preventDefault(), ir(actual() - 1));
+      if (e.key === 'ArrowRight') (e.preventDefault(), ir(actual() + 1));
+    });
+
+    // Arrastrar con el ratón (el dedo ya lo hace el navegador), como en la
+    // página de cada obra.
+    let inicioX = 0;
+    let inicioScroll = 0;
+    let arrastrando = false;
+    let fueArrastre = false;
+    pista.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      arrastrando = true;
+      inicioX = e.clientX;
+      inicioScroll = pista.scrollLeft;
+      pista.classList.add('arrastrando');
+      pista.setPointerCapture(e.pointerId);
+    });
+    pista.addEventListener('pointermove', (e) => {
+      if (arrastrando) pista.scrollLeft = inicioScroll - (e.clientX - inicioX);
+    });
+    const soltar = (e: PointerEvent) => {
+      if (!arrastrando) return;
+      arrastrando = false;
+      pista.classList.remove('arrastrando');
+      const movido = e.clientX - inicioX;
+      fueArrastre = Math.abs(movido) > 5;
+      if (!fueArrastre) return;
+      const umbral = 40;
+      const desde = actual();
+      ir(movido < -umbral ? desde + 1 : movido > umbral ? desde - 1 : desde);
+    };
+    pista.addEventListener('pointerup', soltar);
+    pista.addEventListener('pointercancel', soltar);
+
+    // Pulsar (sin arrastrar): en la mitad derecha, la siguiente; en la
+    // izquierda, la anterior. El cursor lo indica.
+    pista.addEventListener('click', (e) => {
+      if (fueArrastre) return void (fueArrastre = false);
+      const r = pista.getBoundingClientRect();
+      ir(actual() + (e.clientX > r.left + r.width / 2 ? 1 : -1));
+    });
+    pista.addEventListener('mousemove', (e) => {
+      if (arrastrando) return;
+      const r = pista.getBoundingClientRect();
+      const derecha = e.clientX > r.left + r.width / 2;
+      const i = actual();
+      const puede = derecha ? i < n - 1 : i > 0;
+      pista.style.cursor = puede ? (derecha ? 'e-resize' : 'w-resize') : 'default';
+    });
+  }
+
   // Carrusel de las modalidades (solo se desliza en el móvil): el puntito
   // de la tarjeta que se ve se marca, y pulsar uno lleva a su tarjeta.
   for (const pista of document.querySelectorAll<HTMLElement>('.pasos.deslizable')) {
@@ -485,8 +586,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     margin: 2rem 0 0;
   }
 
-  /* Justo bajo el título de la página, más cerca desde que no lleva su
-     propio título (pedido de Guzmán, 09-12-2026). */
   /* Hueco entre el título "¿Colaboramos?" y la foto de Núñez (09-12-2026:
      un poco más que los 28 px de antes). */
   .titulo-colabora {
@@ -497,47 +596,27 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     margin-top: 0;
   }
 
-  /* Hueco entre el bloque de Núñez y los dos párrafos (09-12-2026: antes
-     4rem). */
+  /* El párrafo de bajo el título: en ordenador, del ancho de la foto del
+     carrusel (la mitad izquierda). Hueco hasta el carrusel en su
+     margin-bottom. */
+  .intro-arriba {
+    max-width: none;
+    margin-bottom: 2rem;
+  }
+
+  .intro-arriba p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 900px) {
+    .intro-arriba {
+      width: calc((100% - var(--hueco)) / 2);
+    }
+  }
+
+  /* Hueco entre el bloque de Núñez y el botón. */
   .intro-colabora {
     margin-top: 2.5rem;
-  }
-
-  /* En ¿Colaboramos? (sin foto arriba): a toda anchura cada línea medía
-     150 caracteres, demasiado para leer bien. En su lugar, los dos párrafos
-     de Pablo van cada uno en su columna, y las dos columnas llenan la página
-     a medias (pedido de Guzmán, 09-12-2026; antes, las dos dentro de 58rem,
-     y quedaba hueco a la derecha). Las columnas son las mismas que las de
-     los bloques de Colaboraciones, para que la foto acabe justo donde acaba
-     el primer párrafo. Por debajo de 700 px, uno debajo de otro. */
-  /* Las mismas mitades que la cabecera de Encargos (dos columnas con el
-     hueco de las tarjetas, var(--hueco)): así la foto de Núñez mide lo
-     mismo que la de Encargos y acaba en el centro de la página (pedido de
-     Guzmán, 09-12-2026). El primer párrafo acaba donde la foto; el
-     segundo y el texto del bloque empiezan algo más adentro, para no ir
-     pegados. */
-  .intro-colabora {
-    --columnas-hueco: var(--hueco);
-  }
-
-  .intro-colabora .texto-largo {
-    max-width: none;
-  }
-
-  @media (min-width: 700px) {
-    .intro-colabora .texto-largo {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--columnas-hueco);
-    }
-
-    .intro-colabora .texto-largo p {
-      margin-bottom: 0;
-    }
-
-    .intro-colabora .texto-largo p + p {
-      padding-left: clamp(1rem, 3vw, 3.5rem);
-    }
   }
 
   .lista-colaboraciones {
@@ -551,24 +630,88 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   .colaboracion {
     display: grid;
     gap: 1.25rem;
-    color: inherit;
-    text-decoration: none;
   }
 
-  .colaboracion .foto {
+  /* El carrusel ocupa el mismo hueco 4:3 que la foto horizontal de antes;
+     dentro, fotos verticales 3:4 de su misma altura. */
+  .carrusel-colab {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .colaboracion > * {
+    min-width: 0;
+  }
+
+  .pista-colab {
+    --antes: 0%;
+    --despues: 0%;
+    display: flex;
+    gap: var(--hueco);
+    height: 100%;
     margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--antes), #000 calc(100% - var(--despues)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--antes), #000 calc(100% - var(--despues)), transparent 100%);
   }
 
-  .colaboracion .foto :global(img) {
-    transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  .pista-colab::-webkit-scrollbar {
+    display: none;
   }
 
-  .colaboracion:hover .foto :global(img) {
-    scale: 1.03;
+  .pista-colab.hay-antes {
+    --antes: 22%;
+  }
+
+  .pista-colab.hay-despues {
+    --despues: 22%;
+  }
+
+  .pista-colab.arrastrando {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+
+  .pista-colab li {
+    flex: 0 0 auto;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: center;
+    background: var(--vacio);
+  }
+
+  .pista-colab li:first-child {
+    scroll-snap-align: start;
+  }
+
+  .pista-colab li:last-child {
+    scroll-snap-align: end;
+  }
+
+  .pista-colab :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
   .colaboracion h3 {
     margin: 0 0 0.5rem;
+  }
+
+  .colaboracion h3 a {
+    color: inherit;
+    text-decoration: none;
   }
 
   .colaboracion .datos,
@@ -580,6 +723,7 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   .colaboracion .ver {
     display: inline-block;
     margin-top: 0.5rem;
+    color: inherit;
     text-decoration: underline;
     /* Un pelín más fina que la de serie (pedido de Guzmán). */
     text-decoration-thickness: 0.5px;
