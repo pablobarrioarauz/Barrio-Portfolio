@@ -79,6 +79,12 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       <ul class="lista-colaboraciones">
         {colaboraciones.map((c) => (
           <li class="anima-bloque">
+            {/* El nombre del proyecto, como título de sección: igual que
+                "¿Colaboramos?"-"Modalidades de colaboración" en letra (la de
+                "Modalidades") y con el mismo hueco hasta el contenido, 24 px
+                (pedido de Guzmán, 10-12-2026). Encima de las fotos, en
+                ordenador y en el móvil. */}
+            <h2 class="titulo-proyecto">{c.titulo}</h2>
             <div class="colaboracion">
               {/* En vez de una foto horizontal, un carrusel con las fotos
                   verticales del proyecto, en el mismo hueco 4:3 (pedido de
@@ -115,7 +121,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
                 {/* Sin página propia ni "Ver el proyecto" desde el
                     10-12-2026 (pedido de Guzmán): las fotos ya están en el
                     carrusel. */}
-                <h3>{c.titulo}</h3>
                 <p class="datos">{c.datos.map((d) => d.texto).join(' · ')}</p>
                 {c.texto && <p class="texto">{c.texto}</p>}
               </div>
@@ -711,8 +716,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   /* En el móvil: cada foto vertical ocupa todo el ancho (hueco 3:4) y se
      pasan de una en una, con puntitos debajo, como el carrusel de una obra. */
   @media (max-width: 899px) {
-    /* El nombre del proyecto, encima de las fotos (pedido de Guzmán,
-       10-12-2026): el bloque de texto se deshace para poder subirlo. */
     .colaboracion {
       display: flex;
       flex-direction: column;
@@ -720,10 +723,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     }
     .colaboracion .sobre {
       display: contents;
-    }
-    .colaboraciones .colaboracion h3 {
-      order: -1;
-      margin: 0 0 0.75rem;
     }
     /* 40 px bajo los puntitos (pedido de Guzmán, 10-12-2026). */
     .colaboraciones .colaboracion .datos {
@@ -760,8 +759,11 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     }
   }
 
-  .colaboracion h3 {
-    margin: 0 0 0.5rem;
+  /* El mismo hueco hasta el contenido que "Modalidades de colaboración"
+     (margin-bottom de los h2 de esta página, 1.5rem); por arriba, el de
+     después del botón. */
+  .titulo-proyecto {
+    margin: 0 0 1.5rem;
   }
 
   .colaboracion .datos,

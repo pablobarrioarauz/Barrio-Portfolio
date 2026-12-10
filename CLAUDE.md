@@ -102,7 +102,9 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   **¿Colaboramos? desde el 10-12-2026** (manda sobre lo de abajo): título;
   un solo párrafo de Pablo ("El arte tiene el poder…", a todo el ancho; el de "Creo cuadros y esculturas…" se borró, pedido de Pablo);
   debajo, el botón "Hablemos de tu proyecto" (24 px), y a 56 px el
-  proyecto (con su "colaborador · lugar · año" en peso 300);
+  proyecto (con su "colaborador · lugar · año" en peso 300); el nombre del
+  proyecto es un título como "Modalidades de colaboración" (misma letra y
+  24 px hasta el carrusel), encima de las fotos en ordenador y en móvil;
   cada colaboración con un **carrusel** de sus fotos verticales en lugar
   de la foto horizontal (mismo hueco 4:3 de la mitad izquierda: una foto
   entera y, a los lados, trozos de la anterior y la siguiente cortados en
