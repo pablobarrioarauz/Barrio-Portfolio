@@ -91,8 +91,8 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
                       <Image
                         src={foto}
                         alt={i === 0 ? c.titulo : ''}
-                        {...marco34(foto, [300, 450, 600, 900])}
-                        sizes="(min-width: 900px) 24vw, 56vw"
+                        {...marco34(foto, [300, 450, 600, 900, 1200])}
+                        sizes="(min-width: 900px) 24vw, 100vw"
                         loading={i < 3 ? 'eager' : 'lazy'}
                         draggable="false"
                       />
@@ -100,6 +100,14 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
                   ))}
                 </ul>
               </div>
+              {/* En el móvil, una foto entera cada vez y estos puntitos
+                  debajo para saber en cuál estás (pedido de Guzmán,
+                  10-12-2026). En ordenador no salen. */}
+              {c.fotos.length > 1 && (
+                <div class="puntos-colab" aria-hidden="true">
+                  {c.fotos.map((_, i) => <button type="button" class="punto-colab" tabindex="-1" aria-current={i === 0 ? 'true' : undefined} />)}
+                </div>
+              )}
               <div class="sobre">
                 <h3><a href={c.url}>{c.titulo}</a></h3>
                 <p class="datos">{c.datos.map((d) => d.texto).join(' · ')}</p>
@@ -173,6 +181,16 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       return mejor;
     };
     const ir = (i: number) => pista.scrollTo({ left: puesto(Math.max(0, Math.min(n - 1, i))), behavior: 'smooth' });
+    const puntos = [...(pista.closest('.colaboracion')?.querySelectorAll<HTMLButtonElement>('.punto-colab') ?? [])];
+    puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
+    pista.addEventListener(
+      'scroll',
+      () => {
+        const i = actual();
+        puntos.forEach((p, k) => (k === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+      },
+      { passive: true },
+    );
     pista.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') (e.preventDefault(), ir(actual() - 1));
       if (e.key === 'ArrowRight') (e.preventDefault(), ir(actual() + 1));
@@ -678,6 +696,44 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     object-fit: cover;
     user-select: none;
     -webkit-user-drag: none;
+  }
+
+  .puntos-colab {
+    display: none;
+  }
+
+  /* En el móvil: cada foto vertical ocupa todo el ancho (hueco 3:4) y se
+     pasan de una en una, con puntitos debajo, como el carrusel de una obra. */
+  @media (max-width: 899px) {
+    .carrusel-colab {
+      aspect-ratio: 3 / 4;
+    }
+    .pista-colab li,
+    .pista-colab li:first-child,
+    .pista-colab li:last-child {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+    .puntos-colab {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: -0.25rem;
+    }
+    .punto-colab {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--texto);
+      opacity: 0.2;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+    .punto-colab[aria-current] {
+      opacity: 1;
+    }
   }
 
   .colaboracion h3 {

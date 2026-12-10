@@ -104,7 +104,8 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   cada colaboración con un **carrusel** de sus fotos verticales en lugar
   de la foto horizontal (mismo hueco 4:3 de la mitad izquierda: una foto
   entera y, a los lados, trozos de la anterior y la siguiente cortados en
-  recto (el difuminado se probó y se quitó);
+  recto (el difuminado se probó y se quitó); en el móvil, en cambio, cada foto
+  vertical a todo el ancho (hueco 3:4), de una en una, con puntitos debajo;
   la primera encaja a la izquierda, la última a la derecha; dedo, ratón
   arrastrando o clic en una mitad); el título y "Ver el proyecto" llevan a
   su página. El campo "Foto grande" se quitó del panel. Núñez empieza por
