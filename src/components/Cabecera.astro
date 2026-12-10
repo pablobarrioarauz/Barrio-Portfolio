@@ -287,16 +287,16 @@ const menu = [
     mix-blend-mode: normal;
   }
 
-  /* Y las cajitas, algo más oscuras que en el resto de páginas, para que
-     el blanco se lea mejor sobre la foto (pedido de Guzmán, 09-12-2026;
-     antes 237 y 216 de gris, como en las demás). */
+  /* Y las cajitas, más claritas que en el resto de páginas (pedido de
+     Guzmán, 10-12-2026): el gris que llevaban todas hasta ese día, 237 y
+     216 al pasar el ratón. El 09-12 fueron más oscuras (190 y 165). */
   .portada .caja {
-    background: rgb(190 190 190 / 0.5);
+    background: rgb(237 237 237 / 0.5);
   }
 
   .portada .caja:hover,
   .portada .caja:focus-visible {
-    background: rgb(165 165 165 / 0.5);
+    background: rgb(216 216 216 / 0.5);
   }
 
   /* ---------- Cajitas de cristal ---------- */
@@ -311,7 +311,10 @@ const menu = [
     align-items: center;
     padding: 7.4px 8px 4.6px;
     border-radius: var(--redondez);
-    background: rgb(237 237 237 / 0.5);
+    /* Un poco más oscuras que hasta el 10-12-2026 (237, y 216 al pasar el
+       ratón o en la página actual), pedido de Guzmán; en la portada
+       siguen las de antes (ver arriba). */
+    background: rgb(225 225 225 / 0.5);
     -webkit-backdrop-filter: blur(40px);
     backdrop-filter: blur(40px);
     color: var(--texto);
@@ -321,7 +324,7 @@ const menu = [
 
   .caja:hover,
   .caja:focus-visible {
-    background: rgb(216 216 216 / 0.5);
+    background: rgb(204 204 204 / 0.5);
   }
 
   /* ---------- Menú (ordenador) ---------- */
@@ -363,7 +366,7 @@ const menu = [
   }
 
   .menu .caja[aria-current] {
-    background: rgb(216 216 216 / 0.5);
+    background: rgb(204 204 204 / 0.5);
   }
 
   .cerrar {
