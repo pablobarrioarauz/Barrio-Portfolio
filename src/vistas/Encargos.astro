@@ -9,7 +9,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import fotoEncargosAncha from '../assets/encargos/horizontal.jpg';
 import { marco34 } from '../lib/fotos';
-import { ambas, urlColabora, urlEncargos, urlObra, type Idioma } from '../lib/rutas';
+import { ambas, urlColabora, urlEncargos, type Idioma } from '../lib/rutas';
 import { ficha, obrasDe } from '../lib/obras';
 import { urlWhatsApp } from '../lib/sitio';
 import { textos } from '../lib/textos';
@@ -33,7 +33,7 @@ const p =
 // quién, dónde y cuándo, y el texto. Todo el bloque lleva a su página.
 const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') : []).map((c) => {
   const f = ficha(c, idioma);
-  return { url: urlObra('colaboraciones', c.id, idioma), ...f };
+  return { ...f };
 });
 ---
 
@@ -109,10 +109,12 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
                 </div>
               )}
               <div class="sobre">
-                <h3><a href={c.url}>{c.titulo}</a></h3>
+                {/* Sin página propia ni "Ver el proyecto" desde el
+                    10-12-2026 (pedido de Guzmán): las fotos ya están en el
+                    carrusel. */}
+                <h3>{c.titulo}</h3>
                 <p class="datos">{c.datos.map((d) => d.texto).join(' · ')}</p>
                 {c.texto && <p class="texto">{c.texto}</p>}
-                <a class="ver" href={c.url}>{t.verProyecto} →</a>
               </div>
             </div>
           </li>
@@ -726,14 +728,10 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       margin: 0 0 0.75rem;
     }
     .colaboraciones .colaboracion .datos {
-      margin: 1rem 0 0.5rem;
+      margin: 1.75rem 0 0.5rem;
     }
     .colaboraciones .colaboracion .texto {
       margin: 0 0 0.75rem;
-    }
-    .colaboraciones .colaboracion .ver {
-      align-self: flex-start;
-      margin-top: 0;
     }
     .pista-colab li,
     .pista-colab li:first-child,
@@ -767,25 +765,10 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     margin: 0 0 0.5rem;
   }
 
-  .colaboracion h3 a {
-    color: inherit;
-    text-decoration: none;
-  }
-
   .colaboracion .datos,
   .colaboracion .texto {
     margin: 0 0 0.75rem;
     color: var(--suave);
-  }
-
-  .colaboracion .ver {
-    display: inline-block;
-    margin-top: 0.5rem;
-    color: inherit;
-    text-decoration: underline;
-    /* Un pelín más fina que la de serie (pedido de Guzmán). */
-    text-decoration-thickness: 0.5px;
-    text-underline-offset: 3px;
   }
 
   /* En ordenador, la foto a la izquierda y el texto a la derecha, centrado

@@ -36,5 +36,9 @@ export default defineConfig({
   redirects: {
     '/acerca-de-mi': `${RUTA_BASE}/contacto/`,
     '/en/about': `${RUTA_BASE}/en/contact/`,
+    // La página del proyecto de Núñez se quitó el 10-12-2026: sus fotos
+    // están en el carrusel de ¿Colaboramos?.
+    '/colabora/proyecto-nunez-de-balboa-17': `${RUTA_BASE}/colabora/`,
+    '/en/work-with-me/proyecto-nunez-de-balboa-17': `${RUTA_BASE}/en/work-with-me/`,
   },
 });

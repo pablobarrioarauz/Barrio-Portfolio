@@ -109,8 +109,9 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   entre el párrafo de arriba y el proyecto, 56 px (más que los 24 entre
   el título y el párrafo, para que se lean como dos cosas);
   la primera encaja a la izquierda, la última a la derecha; dedo, ratón
-  arrastrando o clic en una mitad); el título y "Ver el proyecto" llevan a
-  su página. El campo "Foto grande" se quitó del panel. Núñez empieza por
+  arrastrando o clic en una mitad). Desde el 10-12-2026 las colaboraciones
+  **no tienen página propia** ni "Ver el proyecto" (sus fotos ya están en
+  el carrusel); la de Núñez redirige a /colabora/. El campo "Foto grande" se quitó del panel. Núñez empieza por
   la escultura grande y acaba con el cuadro de la grieta (también en su
   página). Después, el botón y las modalidades.
   **Orden de ¿Colaboramos?** (09-12-2026, pedido de Guzmán): título,
