@@ -610,9 +610,12 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   /* El párrafo de bajo el título, a todo el ancho de la página (pedido de
      Guzmán, 10-12-2026; unas horas fue de la mitad). Hueco hasta el
      carrusel en su margin-bottom. */
+  /* Más hueco por debajo (56 px) que entre el título y el párrafo (24):
+     así se lee que el proyecto es otra cosa (pedido de Guzmán,
+     10-12-2026; antes 32). */
   .intro-arriba {
     max-width: none;
-    margin-bottom: 2rem;
+    margin-bottom: 3.5rem;
   }
 
   .intro-arriba p:last-child {
@@ -705,6 +708,30 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   /* En el móvil: cada foto vertical ocupa todo el ancho (hueco 3:4) y se
      pasan de una en una, con puntitos debajo, como el carrusel de una obra. */
   @media (max-width: 899px) {
+    /* El nombre del proyecto, encima de las fotos (pedido de Guzmán,
+       10-12-2026): el bloque de texto se deshace para poder subirlo. */
+    .colaboracion {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .colaboracion .sobre {
+      display: contents;
+    }
+    .colaboraciones .colaboracion h3 {
+      order: -1;
+      margin: 0 0 0.75rem;
+    }
+    .colaboraciones .colaboracion .datos {
+      margin: 1rem 0 0.5rem;
+    }
+    .colaboraciones .colaboracion .texto {
+      margin: 0 0 0.75rem;
+    }
+    .colaboraciones .colaboracion .ver {
+      align-self: flex-start;
+      margin-top: 0;
+    }
     .carrusel-colab {
       aspect-ratio: 3 / 4;
     }
@@ -718,7 +745,7 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-top: -0.25rem;
+      margin-top: 0.75rem;
     }
     .punto-colab {
       width: 6px;
