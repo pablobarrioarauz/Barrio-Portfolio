@@ -80,9 +80,10 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
               {/* En vez de una foto horizontal, un carrusel con las fotos
                   verticales del proyecto, en el mismo hueco 4:3 (pedido de
                   Guzmán, 10-12-2026): se ve una entera y, a los lados, un
-                  trozo de la anterior y de la siguiente, difuminado, para
-                  que se note que hay más. Se pasa con el dedo, arrastrando
-                  con el ratón o pulsando en una mitad. */}
+                  trozo de la anterior y de la siguiente, cortado en recto
+                  (sin difuminar), para que se note que hay más. Se pasa
+                  con el dedo, arrastrando con el ratón o pulsando en una
+                  mitad. */}
               <div class="carrusel-colab">
                 <ul class="pista-colab" tabindex="0" aria-label={`${c.titulo}: ${t.fotos}`}>
                   {c.fotos.map((foto, i) => (
@@ -157,8 +158,7 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
 
 <script>
   // Carrusel de cada colaboración (ver arriba). La primera foto encaja a la
-  // izquierda, la última a la derecha y las del medio centradas; el lado
-  // que tiene más fotos se difumina.
+  // izquierda, la última a la derecha y las del medio centradas.
   for (const pista of document.querySelectorAll<HTMLElement>('.pista-colab')) {
     const fotos = [...pista.children] as HTMLElement[];
     const n = fotos.length;
@@ -173,13 +173,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
       return mejor;
     };
     const ir = (i: number) => pista.scrollTo({ left: puesto(Math.max(0, Math.min(n - 1, i))), behavior: 'smooth' });
-    const difuminar = () => {
-      pista.classList.toggle('hay-antes', pista.scrollLeft > 2);
-      pista.classList.toggle('hay-despues', pista.scrollLeft < maximo() - 2);
-    };
-    pista.addEventListener('scroll', difuminar, { passive: true });
-    addEventListener('resize', difuminar);
-    difuminar();
     pista.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') (e.preventDefault(), ir(actual() - 1));
       if (e.key === 'ArrowRight') (e.preventDefault(), ir(actual() + 1));
@@ -596,9 +589,9 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     margin-top: 0;
   }
 
-  /* El párrafo de bajo el título: en ordenador, del ancho de la foto del
-     carrusel (la mitad izquierda). Hueco hasta el carrusel en su
-     margin-bottom. */
+  /* El párrafo de bajo el título, a todo el ancho de la página (pedido de
+     Guzmán, 10-12-2026; unas horas fue de la mitad). Hueco hasta el
+     carrusel en su margin-bottom. */
   .intro-arriba {
     max-width: none;
     margin-bottom: 2rem;
@@ -606,12 +599,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
 
   .intro-arriba p:last-child {
     margin-bottom: 0;
-  }
-
-  @media (min-width: 900px) {
-    .intro-arriba {
-      width: calc((100% - var(--hueco)) / 2);
-    }
   }
 
   /* Hueco entre el bloque de Núñez y el botón. */
@@ -646,8 +633,6 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   }
 
   .pista-colab {
-    --antes: 0%;
-    --despues: 0%;
     display: flex;
     gap: var(--hueco);
     height: 100%;
@@ -659,20 +644,10 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--antes), #000 calc(100% - var(--despues)), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 var(--antes), #000 calc(100% - var(--despues)), transparent 100%);
   }
 
   .pista-colab::-webkit-scrollbar {
     display: none;
-  }
-
-  .pista-colab.hay-antes {
-    --antes: 22%;
-  }
-
-  .pista-colab.hay-despues {
-    --despues: 22%;
   }
 
   .pista-colab.arrastrando {

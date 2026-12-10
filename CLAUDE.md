@@ -100,11 +100,11 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   bloque de Núñez → párrafos en `.intro-colabora` (margin-top 2.5rem).
   Guzmán los ajusta a veces él mismo.
   **¿Colaboramos? desde el 10-12-2026** (manda sobre lo de abajo): título;
-  un solo párrafo de Pablo ("El arte tiene el poder…", en la mitad
-  izquierda; el de "Creo cuadros y esculturas…" se borró, pedido de Pablo);
+  un solo párrafo de Pablo ("El arte tiene el poder…", a todo el ancho; el de "Creo cuadros y esculturas…" se borró, pedido de Pablo);
   cada colaboración con un **carrusel** de sus fotos verticales en lugar
   de la foto horizontal (mismo hueco 4:3 de la mitad izquierda: una foto
-  entera y, a los lados, trozos difuminados de la anterior y la siguiente;
+  entera y, a los lados, trozos de la anterior y la siguiente cortados en
+  recto (el difuminado se probó y se quitó);
   la primera encaja a la izquierda, la última a la derecha; dedo, ratón
   arrastrando o clic en una mitad); el título y "Ver el proyecto" llevan a
   su página. El campo "Foto grande" se quitó del panel. Núñez empieza por
