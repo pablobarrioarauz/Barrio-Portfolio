@@ -279,11 +279,11 @@ const menu = [
     width: auto;
   }
 
-  /* En la portada, sin fusión y en blanco, como el texto de las cajitas
-     (las letras del menú, el idioma y las rayas del botón del móvil): prueba
-     pedida por Guzmán, 09-12-2026. Antes, firma y letras en negro. */
+  /* En la portada, sin fusión y en negro, como el texto de las cajitas
+     (las letras del menú, el idioma y las rayas del botón del móvil). Del
+     09 al 10-12-2026 se probó todo en blanco; Pablo lo prefiere en negro. */
   .portada .marca {
-    color: #fff;
+    color: var(--texto);
     mix-blend-mode: normal;
   }
 
@@ -291,7 +291,6 @@ const menu = [
      el blanco se lea mejor sobre la foto (pedido de Guzmán, 09-12-2026;
      antes 237 y 216 de gris, como en las demás). */
   .portada .caja {
-    color: #fff;
     background: rgb(190 190 190 / 0.5);
   }
 

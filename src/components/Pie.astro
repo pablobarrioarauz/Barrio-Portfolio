@@ -26,8 +26,9 @@ const { blanco } = Astro.props;
   /* En la portada aparece siempre, subiendo apenas y fundiéndose (como
      "Todas / Disponibles"). Si la cabecera hace su entrada (al abrir la web
      o recargar), espera a que acabe; si se llega desde otra página, antes. */
+  /* Un pelín gris, no blanco puro (pedido de Guzmán, 10-12-2026). */
   .pie.blanco {
-    color: #fff;
+    color: #e6e6e6;
     animation: pie-aparece 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
   }
 
