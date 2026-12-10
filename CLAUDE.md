@@ -302,6 +302,12 @@ porque costó semanas de tropiezos:
   desenfoques en las capturas (comprobado con una caja mínima); el cristal en
   iPhone solo se puede ver en un móvil real. La web de Blanca tiene el mismo
   problema (su cabecera de cristal sale sin prefijo).
+- **Safari del iPhone no resuelve alturas en porcentaje dentro de una caja
+  con `aspect-ratio`** (el carrusel de ¿Colaboramos? salió de 2.920 px,
+  gris y vacío, 10-12-2026, y en Chrome se veía bien). Dar el tamaño por el
+  ancho (`flex-basis` en % y `aspect-ratio` en la imagen). Probar en WebKit:
+  `npx playwright@1.48.2 install webkit` y `webkit` de playwright-core con
+  `devices['iPhone 13']`.
 - **`mix-blend-mode: difference`** depende de lo que haya detrás y se comporta
   distinto en Safari. Se abandonó.
 - Probado y descartado por Guzmán: efecto de gota de agua, vídeos reproducidos
