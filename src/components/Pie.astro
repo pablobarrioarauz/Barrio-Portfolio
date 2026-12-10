@@ -1,6 +1,6 @@
 ---
 // Pie de página: solo el copyright, centrado (pedido de Guzmán, 16-10-2026;
-// el contacto ya está en la página de Contacto). En la portada va en negro,
+// el contacto ya está en la página de Contacto). En la portada va en claro,
 // sobre la foto.
 import { sitio } from '../lib/sitio';
 
@@ -26,11 +26,10 @@ const { blanco } = Astro.props;
   /* En la portada aparece siempre, subiendo apenas y fundiéndose (como
      "Todas / Disponibles"). Si la cabecera hace su entrada (al abrir la web
      o recargar), espera a que acabe; si se llega desde otra página, antes. */
-  /* En negro, como la cabecera de la portada (pedido de Guzmán,
-     10-12-2026; antes blanco y, unas horas, #e6e6e6). La clase sigue
-     llamándose "blanco" por cómo la pone la portada. */
+  /* Claro, un pelín gris, no blanco puro (pedido de Guzmán, 10-12-2026).
+     Se probó en negro como la cabecera y no se leía sobre la foto. */
   .pie.blanco {
-    color: var(--texto);
+    color: #e6e6e6;
     animation: pie-aparece 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
   }
 
