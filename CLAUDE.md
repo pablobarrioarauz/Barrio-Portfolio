@@ -86,77 +86,63 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   /esculturas/. Las dos usan la misma galería: un cambio vale para las dos.
 - Secciones: Pintura · Escultura · ¿Colaboramos? · Encargos · Contacto
   (¿Colaboramos? antes que Encargos desde el 25-11-2026, pedido de Pablo).
-  **¿Colaboramos?** (antes "Colabora conmigo" y "¿Proyectamos?"; 24-11-2026, /colabora/ y /en/work-with-me/) es una
-  réplica de Encargos para negocios y espacios abiertos al público, con el
-  texto que mandó Pablo; las dos páginas salen de `src/vistas/Encargos.astro`.
-  **Cabecera de Encargos** (09-12-2026): título y texto a la izquierda y
+  ¿Colaboramos? y Encargos salen las dos de `src/vistas/Encargos.astro`.
+- **¿Colaboramos?** (/colabora/, /en/work-with-me/; antes "Colabora
+  conmigo" y "¿Proyectamos?"), para negocios y espacios abiertos al
+  público. Así queda desde el 10-12-2026, de arriba abajo:
+  1. Título "¿Colaboramos?" y, a 24 px, un solo párrafo de Pablo ("El arte
+     tiene el poder…", a todo el ancho; "Creo cuadros y esculturas…" se
+     borró, pedido de Pablo).
+  2. A 24 px, el botón **"Hablemos de tu proyecto"** / "Let's talk about
+     your project" (abre WhatsApp; "Hablemos" a secas se probó y no).
+  3. A 56 px (más que los 24 de arriba, para que se lean como dos cosas),
+     cada **colaboración**: su nombre como título (letra de h3, ~19 px; con
+     la de "Modalidades" se vio grande) y a 24 px un **carrusel** de sus
+     fotos verticales. En ordenador, el carrusel ocupa la mitad izquierda
+     (hueco 4:3, misma medida que la foto de Encargos): una foto entera y
+     trozos de la anterior y la siguiente cortados en recto (el difuminado
+     se probó y se quitó); la primera encaja a la izquierda, la última a la
+     derecha; dedo, ratón arrastrando o clic en una mitad. A la derecha,
+     "colaborador · lugar · año" (peso 340, algo más que el 200 del texto)
+     y el texto. En el móvil, cada foto a todo el ancho (3:4), de una en
+     una, con puntitos debajo, y los textos debajo (40 px bajo los
+     puntitos). **Sin página propia ni "Ver el proyecto"** (desde el
+     10-12-2026; la vieja de Núñez redirige a /colabora/).
+  4. "Modalidades de colaboración": las tres que mandó Pablo (24-11-2026;
+     traducción mía), en tarjetas; en tableta (720-999 px) una debajo de
+     otra. Debajo, el botón **"Colaborar"** / "Collaborate".
+  Las colaboraciones las añade, quita y ordena Pablo desde el panel
+  (colección `colaboraciones`, `src/content/colaboraciones/`): nombre, con
+  quién (y su web o @Instagram), lugar, año, texto y fotos (en ese orden
+  salen en el carrusel). Sin ninguna, el bloque no sale. La primera:
+  Proyecto Núñez de Balboa 17 (Inmobiliaria MH Global · Madrid · 2026),
+  con fotos y encuadres del dossier de Guzmán (originales en `00
+  Barrio/Dossier Barrio - Núñez de Balboa 17/Obras/Obras Barrio`): empieza
+  por la escultura grande y acaba con el cuadro de la grieta verde.
+  Probado y descartado por Guzmán en esta página (09/10-12-2026): título
+  "Colaboraciones", foto horizontal del comedor (GG6A1532, sigue en la
+  carpeta), página propia de cada proyecto, dos párrafos en dos columnas,
+  el proyecto antes que el párrafo.
+- **Cabecera de Encargos** (09-12-2026): título y texto a la izquierda y
   la foto 4:3 a la derecha, en la misma rejilla que las tarjetas de "Cómo
   funciona": la foto empieza justo donde empieza la tarjeta 03 (con 2
   tarjetas por fila, en tableta, donde empieza la segunda). Se probó unas
-  horas la foto a la izquierda como el bloque de Núñez y Guzmán prefirió
-  esta.
-  Huecos de ¿Colaboramos? (09-12-2026), en `src/vistas/Encargos.astro`:
-  título → foto de Núñez en `.titulo-colabora` (margin-bottom 1.5rem) y
-  bloque de Núñez → párrafos en `.intro-colabora` (margin-top 2.5rem).
-  Guzmán los ajusta a veces él mismo.
-  **¿Colaboramos? desde el 10-12-2026** (manda sobre lo de abajo): título;
-  un solo párrafo de Pablo ("El arte tiene el poder…", a todo el ancho; el de "Creo cuadros y esculturas…" se borró, pedido de Pablo);
-  debajo, el botón "Hablemos de tu proyecto" (24 px), y a 56 px el
-  proyecto (con su "colaborador · lugar · año" en peso 300); el nombre del
-  proyecto va como título, con 24 px hasta el carrusel como "Modalidades
-  de colaboración" pero con su letra de antes, algo más pequeña, encima de las fotos en ordenador y en móvil;
-  cada colaboración con un **carrusel** de sus fotos verticales en lugar
-  de la foto horizontal (mismo hueco 4:3 de la mitad izquierda: una foto
-  entera y, a los lados, trozos de la anterior y la siguiente cortados en
-  recto (el difuminado se probó y se quitó); en el móvil, en cambio, cada foto
-  vertical a todo el ancho (hueco 3:4), de una en una, con puntitos debajo; y el nombre del proyecto encima de las fotos;
-  entre el párrafo de arriba y el proyecto, 56 px (más que los 24 entre
-  el título y el párrafo, para que se lean como dos cosas);
-  la primera encaja a la izquierda, la última a la derecha; dedo, ratón
-  arrastrando o clic en una mitad). Desde el 10-12-2026 las colaboraciones
-  **no tienen página propia** ni "Ver el proyecto" (sus fotos ya están en
-  el carrusel); la de Núñez redirige a /colabora/. El campo "Foto grande" se quitó del panel. Núñez empieza por
-  la escultura grande y acaba con el cuadro de la grieta (también en su
-  página). Después, el botón y las modalidades.
-  **Orden de ¿Colaboramos?** (09-12-2026, pedido de Guzmán): título,
-  **Colaboraciones** lo primero (sin el título "Colaboraciones", que se
-  quitó: se entiende solo), después la introducción y el botón, y
-  las modalidades. Antes (25-11-2026): título e
-  introducción (en ordenador, sus dos párrafos en dos columnas que llenan
-  la página a medias, 09-12-2026; Encargos mantiene la columna de 38rem
-  porque lleva foto al lado), el botón **"Hablemos de
-  tu proyecto"** / "Let's talk about your project" (abre WhatsApp; se
-  probó "Hablemos" a secas y Guzmán prefirió el largo), después
-  **Colaboraciones** y lo último las **tres modalidades de colaboración**
-  que mandó Pablo (24-11-2026; traducción mía), en lugar de pasos, y
-  debajo el botón otra vez (25-11-2026, para no tener que volver arriba;
-  desde el 10-12-2026 dice "Colaborar" / "Collaborate").
-  En tableta (720-999 px) las tres modalidades van una debajo de otra: en
-  dos columnas la tercera se quedaba sola.
-  Colaboraciones son los proyectos hechos con otros, que Pablo añade, quita
-  y ordena desde el panel (colección `colaboraciones`,
-  `src/content/colaboraciones/`). Cada una es un bloque como la cabecera de
-  Encargos pero al revés (desde el 25-11-2026, foto grande apaisada 4:3 a
-  la izquierda y texto a la derecha, en las mismas mitades que la
-  cabecera de Encargos (hueco de las tarjetas, `var(--hueco)`; 09-12-2026):
-  la foto mide lo mismo que la de Encargos y acaba en el centro de la
-  página, igual que el primer párrafo; el texto del bloque y el segundo
-  párrafo empiezan un poco más adentro; en el móvil, la foto arriba: el
-  campo "Foto grande", o la primera foto si falta; "Ver el proyecto" con la
-  raya de 0,5 px); su página, como la de una obra (carrusel, en
-  `/colabora/<nombre>/`), con colaborador (y su web o @Instagram), lugar,
-  año y texto. Sin ninguna, la sección no sale. La primera: Proyecto Núñez
-  de Balboa 17 (Inmobiliaria MH Global · Madrid · 2026), con las fotos y
-  encuadres del dossier de Guzmán (originales en `00 Barrio/Dossier Barrio
-  - Núñez de Balboa 17/Obras/Obras Barrio`); abre con el cuadro de la
-  grieta verde en el comedor y su foto grande es GG6A1532.
+  horas la foto a la izquierda y Guzmán prefirió esta.
+- **Cabecera** (09/10-12-2026): la firma, un 12 % más grande (54 px de
+  alto en ordenador, 43 en el móvil). En la portada, firma, letras y rayas
+  en negro (se probó un día todo en blanco; Pablo lo prefiere negro), las
+  cajitas en el gris de siempre (237) y el copyright claro (#e6e6e6; en
+  negro no se leía); en las demás páginas, cajitas algo más oscuras (225,
+  y 204 la actual o con el ratón encima). En el móvil, el idioma y el
+  menú en cajitas de 34 px de alto y las rayas del menú de 0,75 px.
 - **Tarjetas de Encargos y ¿Colaboramos? en el móvil** (25-11-2026): en un
   carrusel que se desliza con el dedo (una tarjeta entera y asoma la
   siguiente; la primera pegada al margen izquierdo, la última al derecho y
   las del medio centradas, 45 px a cada lado en un iPhone), con puntitos
   debajo como las fotos de una obra y todas igual de altas. En ordenador,
   en fila como siempre. Se hizo porque una debajo de otra las modalidades
-  medían 1.027 px, más que la pantalla. "Acerca de mí" va
+  medían 1.027 px, más que la pantalla.
+- "Acerca de mí" va
   dentro de Contacto (lo decidió Guzmán, 16-10-2026). Desde el 21-10-2026
   Contacto (28-10-2026, pedido de Pablo): sin título visible; una foto a
   pantalla completa que se pasa sola cada 5 s (la siguiente aparece encima,
