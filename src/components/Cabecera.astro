@@ -413,7 +413,7 @@ const menu = [
   /* ---------- Botón del menú (móvil) ---------- */
 
   /* Tres rayas finas que, abierto, se vuelven una equis (medidas de la web
-     de Blanca: 20 px de ancho, rayas de 1 px separadas 6 px). */
+     de Blanca: 20 px de ancho, rayas separadas 6 px; el grosor, abajo). */
   .abrir {
     display: none;
     position: fixed;
@@ -429,11 +429,13 @@ const menu = [
     cursor: pointer;
   }
 
+  /* Rayas de 0,75 px (antes 1): con 1 parecían más gordas que las letras
+     del idioma (Guzmán, 10-12-2026). */
   .icono,
   .icono::before,
   .icono::after {
     width: 20px;
-    height: 1px;
+    height: 0.75px;
     background: currentColor;
   }
 
@@ -484,13 +486,19 @@ const menu = [
     .marca :global(svg) {
       height: 43px;
     }
+    /* El botón del menú y el del idioma, un pelín más grandes desde el
+       10-12-2026 (pedido de Guzmán): 38x34 px en vez de 36x32, subidos 1
+       px para que su centro siga a la altura del de la firma. */
     .abrir {
       display: flex;
+      top: 19px;
+      width: 2.375rem;
+      height: 2.125rem;
     }
     .idiomas {
-      top: 20px;
-      right: calc(var(--lateral) + 2.25rem + 6px);
-      height: 2rem;
+      top: 19px;
+      right: calc(var(--lateral) + 2.375rem + 6px);
+      height: 2.125rem;
       align-items: center;
       /* Bajado 1,8 px para centrar las letras a la vista (ver .caja). */
       padding: 3.6px 10px 0;
