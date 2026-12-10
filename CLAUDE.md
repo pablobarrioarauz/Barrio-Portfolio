@@ -125,7 +125,8 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   probó "Hablemos" a secas y Guzmán prefirió el largo), después
   **Colaboraciones** y lo último las **tres modalidades de colaboración**
   que mandó Pablo (24-11-2026; traducción mía), en lugar de pasos, y
-  debajo el botón otra vez (25-11-2026, para no tener que volver arriba).
+  debajo el botón otra vez (25-11-2026, para no tener que volver arriba;
+  desde el 10-12-2026 dice "Colaborar" / "Collaborate").
   En tableta (720-999 px) las tres modalidades van una debajo de otra: en
   dos columnas la tercera se quedaba sola.
   Colaboraciones son los proyectos hechos con otros, que Pablo añade, quita

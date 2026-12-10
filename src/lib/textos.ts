@@ -38,6 +38,8 @@ export const textos = {
     // El botón de ¿Colaboramos? (25-11-2026): más profesional que "Escríbeme
     // por WhatsApp"; sigue abriendo WhatsApp con el mensaje ya escrito.
     colaboraBoton: 'Hablemos de tu proyecto',
+    // El de abajo del todo, tras las modalidades (10-12-2026).
+    colaboraBotonFinal: 'Colaborar',
     contactaConmigo: 'Contacta conmigo',
     mensajeEncargo: 'Hola, Pablo. Me gustaría hablar contigo sobre un encargo.',
     mensajeColabora: 'Hola, Pablo. Me gustaría hablar contigo sobre un proyecto de arte para mi espacio.',
@@ -119,6 +121,7 @@ export const textos = {
     mensajeObra: (titulo: string, url: string) => `Hi Pablo, I'm interested in "${titulo}": ${url}`,
     escribirWhatsApp: 'Message me on WhatsApp',
     colaboraBoton: "Let's talk about your project",
+    colaboraBotonFinal: 'Collaborate',
     contactaConmigo: 'Contact me',
     mensajeEncargo: "Hi Pablo, I'd like to talk to you about a commission.",
     mensajeColabora: "Hi Pablo, I'd like to talk to you about an art project for my space.",

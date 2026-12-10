@@ -155,7 +155,7 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
   {/* Al final, el botón otra vez: quien ha leído las modalidades no tiene
       que volver arriba para escribir (pedido de Guzmán, 25-11-2026; en
       ¿Colaboramos? también sigue el de arriba). */}
-  <p class="llamada anima-bloque"><a class="boton" href={urlWhatsApp(p.mensaje)}>{pagina === 'colabora' ? t.colaboraBoton : t.escribirWhatsApp}</a></p>
+  <p class="llamada anima-bloque"><a class="boton" href={urlWhatsApp(p.mensaje)}>{pagina === 'colabora' ? t.colaboraBotonFinal : t.escribirWhatsApp}</a></p>
 
 </Base>
 
@@ -624,9 +624,14 @@ const colaboraciones = (pagina === 'colabora' ? await obrasDe('colaboraciones') 
     margin-bottom: 0;
   }
 
-  /* Hueco entre el bloque de Núñez y el botón. */
+  /* Hueco entre el bloque de Núñez y el botón: 20 px (pedido de Guzmán,
+     10-12-2026; antes 40). */
   .intro-colabora {
-    margin-top: 2.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .intro-colabora .llamada-arriba {
+    margin-top: 0;
   }
 
   .lista-colaboraciones {
