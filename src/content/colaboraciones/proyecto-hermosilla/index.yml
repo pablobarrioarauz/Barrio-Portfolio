@@ -1,0 +1,11 @@
+titulo: "Proyecto Hermosilla"
+lugar: "Madrid"
+anio: 2026
+texto: "Intervención artística compuesta por un tríptico en técnica mixta sobre lienzo, pensado para dialogar con la luz y la arquitectura de este espacio."
+fotos:
+  - proyecto-hermosilla-1.webp
+  - proyecto-hermosilla-2.webp
+  - proyecto-hermosilla-3.webp
+order: 2
+en:
+  texto: "An artistic intervention made up of a mixed-media triptych on canvas, conceived to converse with the light and architecture of this space."

@@ -123,7 +123,11 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   Madrid · 2024; texto de Pablo), con 8 fotos de las obras que en su
   ficha llevan "Proyecto Recoletos" (Azul, Rojo, Mar y tierra, Fragmentos
   de papel, Topografías blancas, Estructura fluida), copiadas de sus
-  carpetas de `src/content/`. Pendiente: Ayala (sin datos ni fotos aún).
+  carpetas de `src/content/`. Entre las dos, Proyecto Hermosilla (Madrid ·
+  2026, sin colaborador; solo el tríptico "La figura detrás del alféizar",
+  con sus 3 fotos; texto escrito por mí, a revisar por Pablo). Orden por
+  fecha: Núñez, Hermosilla, Recoletos. Pendiente: Ayala (sin datos ni
+  fotos aún).
   Probado y descartado por Guzmán en esta página (09/10-12-2026): título
   "Colaboraciones", foto horizontal del comedor (GG6A1532, sigue en la
   carpeta), página propia de cada proyecto, dos párrafos en dos columnas,
