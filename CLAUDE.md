@@ -119,6 +119,11 @@ tal cual (sustituiría lo que haga él); antes de tocar nada, `git pull`.
   con fotos y encuadres del dossier de Guzmán (originales en `00
   Barrio/Dossier Barrio - Núñez de Balboa 17/Obras/Obras Barrio`): empieza
   por la escultura grande y acaba con el cuadro de la grieta verde.
+  La segunda (16-12-2026): Proyecto Recoletos (Arq. Celso Garrido ·
+  Madrid · 2024; texto de Pablo), con 8 fotos de las obras que en su
+  ficha llevan "Proyecto Recoletos" (Azul, Rojo, Mar y tierra, Fragmentos
+  de papel, Topografías blancas, Estructura fluida), copiadas de sus
+  carpetas de `src/content/`. Pendiente: Ayala (sin datos ni fotos aún).
   Probado y descartado por Guzmán en esta página (09/10-12-2026): título
   "Colaboraciones", foto horizontal del comedor (GG6A1532, sigue en la
   carpeta), página propia de cada proyecto, dos párrafos en dos columnas,

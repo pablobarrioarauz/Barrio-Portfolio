@@ -1,0 +1,17 @@
+titulo: "Proyecto Recoletos"
+colaborador: "Arq. Celso Garrido"
+lugar: "Madrid"
+anio: 2024
+texto: "Intervención artística particular compuesta por siete obras en formato cuadro y una en formato escultura diseñadas específicamente para este espacio."
+fotos:
+  - proyecto-recoletos-1.jpg
+  - proyecto-recoletos-2.jpg
+  - proyecto-recoletos-3.jpg
+  - proyecto-recoletos-4.jpg
+  - proyecto-recoletos-5.jpg
+  - proyecto-recoletos-6.jpg
+  - proyecto-recoletos-7.jpg
+  - proyecto-recoletos-8.jpg
+order: 2
+en:
+  texto: "A private artistic intervention made up of seven paintings and one sculpture designed specifically for this space."
